@@ -20,14 +20,14 @@ namespace
 		}
 		return D3D11_FILTER_MIN_MAG_MIP_POINT;
 	}
-	D3D11_TEXTURE_ADDRESS_MODE GetAddressMode(Sampler::Addressmode addressMode)
+	D3D11_TEXTURE_ADDRESS_MODE GetAddressMode(Sampler::AddressmMode addressMode)
 	{
 		switch (addressMode)
 		{
-		case Sampler::Addressmode::Border: return D3D11_TEXTURE_ADDRESS_BORDER;
-		case Sampler::Addressmode::Clamp:return D3D11_TEXTURE_ADDRESS_CLAMP;
-		case Sampler::Addressmode::Mirror:return D3D11_TEXTURE_ADDRESS_MIRROR;
-		case Sampler::Addressmode::Wrap:return D3D11_TEXTURE_ADDRESS_WRAP;
+		case Sampler::AddressmMode::Border: return D3D11_TEXTURE_ADDRESS_BORDER;
+		case Sampler::AddressmMode::Clamp:return D3D11_TEXTURE_ADDRESS_CLAMP;
+		case Sampler::AddressmMode::Mirror:return D3D11_TEXTURE_ADDRESS_MIRROR;
+		case Sampler::AddressmMode::Wrap:return D3D11_TEXTURE_ADDRESS_WRAP;
 		default:
 			ASSERT(false, "Sampler: unhandled address mode");
 			break;
@@ -41,7 +41,7 @@ Sampler::~Sampler()
 {
 	ASSERT(mSampler == nullptr, "Sampler: terminate must be called");
 }
-void Sampler::Initialize(Filter filter, Addressmode addressMode)
+void Sampler::Initialize(Filter filter, AddressmMode addressMode)
 {
 	auto d3dFilter = GetFilter(filter);
 	auto d3dAddressMode = GetAddressMode(addressMode);

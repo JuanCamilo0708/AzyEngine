@@ -31,5 +31,8 @@ namespace AzyEngine::Graphics
 
 		// skybox
 		static MeshPX CreateSkySpherePX(int rings, int slices, float radius);
+
+		//obj px
+		static MeshPX CreateOBJPX(const std::filesystem::path& filePath, float scale);
 	};
 }

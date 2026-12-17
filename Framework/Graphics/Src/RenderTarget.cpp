@@ -90,7 +90,7 @@ void RenderTarget::BeginRender(Color clearCol)
 
 	//store current views
 	UINT numViewports = 1;
-	context->OMGetRenderTargets(1, &mOldRenderTargetView, &mDepthStencilView);
+	context->OMGetRenderTargets(1, &mOldRenderTargetView, &mOldDepthStencilView);
 	context->RSGetViewports(&numViewports, &mOldViewport);
 
 	context->ClearRenderTargetView(mRenderTargetView, &clearCol.r);
@@ -101,10 +101,10 @@ void RenderTarget::BeginRender(Color clearCol)
 void RenderTarget::EndRender()
 {
 	auto context = GraphicsSystem::Get()->GetContext();
-	context->OMSetRenderTargets(1, &mOldRenderTargetView, mDepthStencilView);
+	context->OMSetRenderTargets(1, &mOldRenderTargetView, mOldDepthStencilView);
 	context->RSSetViewports(1, &mOldViewport);
 
 	SafeRelease(mOldRenderTargetView);
-	SafeRelease(mDepthStencilView);
+	SafeRelease(mOldDepthStencilView);
 
 }

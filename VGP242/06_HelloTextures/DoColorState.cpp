@@ -16,7 +16,7 @@ void DoColorState::Initialize()
 	mTransformBuffer.Initialize(sizeof(Math::Matrix4));
 
 	mTextureId = TextureManager::Get()->LoadTexture(L"misc/basketball.jpg");
-	mSampler.Initialize(Sampler::Filter::Linear, Sampler::Addressmode::Wrap);
+	mSampler.Initialize(Sampler::Filter::Linear, Sampler::AddressmMode::Wrap);
 }
 
 void DoColorState::Update(float deltaTime)

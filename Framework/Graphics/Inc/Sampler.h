@@ -6,7 +6,7 @@ namespace AzyEngine::Graphics
 	{
 	public:
 		enum class Filter {Point, Linear, Anistropic};
-		enum class Addressmode {Border, Clamp, Mirror, Wrap};
+		enum class AddressmMode {Border, Clamp, Mirror, Wrap};
 
 		Sampler() = default;
 		~Sampler();
@@ -16,7 +16,7 @@ namespace AzyEngine::Graphics
 		Sampler& operator=(const Sampler&) = delete;
 		Sampler& operator=(Sampler&&) = delete;
 
-		void Initialize(Filter filter, Addressmode addressMode);
+		void Initialize(Filter filter, AddressmMode addressMode);
 		void Terminate();
 
 		void BindVS(uint32_t slot) const;
